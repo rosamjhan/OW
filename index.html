@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>OWN YOUR NEXT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /*
+   * Three things this page could be:
+   * 1. A glossy vanity-table cosmetic catalog (blush glass, gold serif)
+   * 2. A stark obsidian keynote stage (jet black, spotlight white type)
+   * 3. A bold sunlit-yellow editorial cover / founder card (butter-sun yellow #FFDE59, crisp charcoal-black ink #191712, clean ivory cards #FFFDF6)
+   *
+   * Chosen: #3 — OWN YOUR NEXT's signature color is YELLOW,
+   * matching @own_yournext's Instagram feed. Left-aligned masthead with a clean
+   * rounded-square keynote stage portrait on the right, pure Noto Sans KR / clean sans,
+   * MINJOO HAN, all 5 verified real links, 《일플루언서》 at the very bottom.
+   */
+
+  :root {
+    --bg: #FFDE59;
+    --surface: #FFFDF6;
+    --ink: #191712;
+    --ink-muted: #3D382B;
+    --rule: rgba(25, 23, 18, 0.2);
+    --rule-strong: #191712;
+    --accent-bg: #191712;
+    --accent-ink: #FFDE59;
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #19160E;
+      --surface: #252116;
+      --ink: #FFDE59;
+      --ink-muted: #EAE1C0;
+      --rule: rgba(255, 222, 89, 0.24);
+      --rule-strong: #FFDE59;
+      --accent-bg: #FFDE59;
+      --accent-ink: #19160E;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans KR", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    min-height: 100%;
+  }
+
+  body {
+    padding: max(36px, env(safe-area-inset-top)) 18px max(48px, env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  /* Left-aligned masthead + right tall rounded-square portrait matching text height */
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 2px 22px;
+    border-bottom: 2px solid var(--rule-strong);
+  }
+
+  .mast-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .brand {
+    margin: 0;
+    font-size: clamp(20px, 5.5vw, 25px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .tagline {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  .name-en {
+    margin: 20px 0 4px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+
+  .bio {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    word-break: keep-all;
+    line-height: 1.48;
+  }
+
+  .bio strong {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .portrait {
+    flex: 0 0 100px;
+    width: 100px;
+    height: 138px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center top;
+    border: 1.5px solid var(--rule-strong);
+    display: block;
+    background: #2C2733;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 2px 6px;
+    border-bottom: 1.5px solid var(--rule);
+  }
+
+  .sec-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .sec-ko {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  a.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 66px;
+    padding: 15px 17px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1.5px solid var(--rule-strong);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+
+  a.row:active {
+    transform: scale(0.985);
+    opacity: 0.92;
+  }
+
+  a.row.featured {
+    background: var(--accent-bg);
+    color: var(--accent-ink);
+    border-color: var(--accent-bg);
+  }
+
+  a.row.featured .sub {
+    color: var(--accent-ink);
+    opacity: 0.84;
+  }
+
+  .row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+
+  .sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+
+  .arrow {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    opacity: 0.85;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .grid a.row {
+    min-height: 58px;
+    padding: 13px 15px;
+  }
+
+  footer {
+    text-align: center;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--rule);
+  }
+
+  .foot-note {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <div class="mast-text">
+        <div>
+          <h1 class="brand">OWN YOUR NEXT</h1>
+          <p class="tagline">당신의 명함 이후를 만듭니다.</p>
+        </div>
+        <div>
+          <p class="name-en">MINJOO HAN · 한민주</p>
+          <p class="bio">퍼스널 브랜딩 · 브랜드 마케팅 20년<br>경력을 내 이름의 자산으로 바꾸는 법, <strong>《일플루언서》</strong> 저자</p>
+        </div>
+      </div>
+      <img class="portrait" src="profile.jpg" alt="한민주 강연 프로필">
+    </header>
+
+    <section aria-labelledby="sec-free">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec-free">E-books &amp; Free</h2>
+        <span class="sec-ko">전자책 · 무료 자료</span>
+      </div>
+      <div class="list">
+        <a class="row featured" href="https://bit.ly/4uaEZFD">
+          <div class="row-text">
+            <span class="title">AI 에이전트로 퍼스널브랜딩 하는 법</span>
+            <span class="sub">프롬프트 무료 다운로드 · 전자책</span>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+
+        <a class="row" href="https://bit.ly/4AO5y5P">
+          <div class="row-text">
+            <span class="title">경력 기록 템플릿 무료로 받기</span>
+            <span class="sub">명함이 사라져도 일이 들어오는 3칸 기록법</span>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-social">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec-social">Connect</h2>
+        <span class="sec-ko">채널</span>
+      </div>
+      <div class="grid">
+        <a class="row" href="https://www.threads.net/@own_yournext">
+          <div class="row-text">
+            <span class="title">Threads</span>
+            <span class="sub">@own_yournext</span>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+
+        <a class="row" href="https://www.instagram.com/own_yournext/">
+          <div class="row-text">
+            <span class="title">Instagram</span>
+            <span class="sub">@own_yournext</span>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-book">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec-book">Book</h2>
+        <span class="sec-ko">저서</span>
+      </div>
+      <div class="list">
+        <a class="row" href="https://ebook-product.kyobobook.co.kr/ebook/E000005407628">
+          <div class="row-text">
+            <span class="title">《일플루언서》 (2023)</span>
+            <span class="sub">교보eBook · 한민주 저 · 220쪽</span>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p class="foot-note">OWN YOUR NEXT · @own_yournext</p>
+    </footer>
+  </main>
+</body>
+</html>
